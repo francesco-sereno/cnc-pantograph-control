@@ -57,7 +57,7 @@ The speed estimate lets the feedback law damp motion without directly differenti
 | Design | Mechanism | Engineering trade-off |
 |---|---|---|
 | LQR | Uses position and estimated speed feedback with a quadratic cost | A fixed gain is inexpensive to evaluate. Persistent load errors can leave an offset. |
-| LQI | Adds accumulated tracking error | Integral action can reduce persistent error but adds a state and changes the transient response. |
+| LQI | Designs gains for an augmented state including integrated error | The [recorded commands](../simulink/README.md#joint-feedback) can be explained with a different effective position gain. Integral action in the deployed loop remains unconfirmed. |
 | Linear MPC | Optimizes future voltage commands with constraints and reference preview | Move blocking reduces the number of decisions at the cost of less frequent voltage changes. |
 | Adaptive MPC | Updates the prediction model from the measured joint configuration | Local models capture changing dynamics and require additional model preparation and tuning. |
 

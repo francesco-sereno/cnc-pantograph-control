@@ -23,7 +23,7 @@ The asterisk denotes the simultaneous reference. No time alignment or nearest-po
 | 9 | Peace | Adaptive MPC | 0.133 | 0.250 | 0.649 | 2.878 |
 | 10 | Tux | Adaptive MPC | 0.243 | 0.495 | 1.224 | 6.352 |
 
-Integral feedback lowered the recorded RMS by about 20% on Peace and 26% on Tux relative to LQR. Adaptive MPC gave the lowest RMS on both drawings. The selected recordings contain no linear MPC trial on Peace, so the four-way comparison uses Tux.
+The trials labelled LQI recorded about 20% lower RMS on Peace and 26% lower RMS on Tux relative to LQR. The [command replay](../simulink/README.md#joint-feedback) cannot attribute this difference to integral action. Adaptive MPC gave the lowest RMS on both drawings. The selected recordings contain no linear MPC trial on Peace, so the four-way comparison uses Tux.
 
 ## Tracking accuracy and command effort
 
@@ -55,9 +55,10 @@ Run the following from the repository root in MATLAB R2025b with Control System 
 
 ```matlab
 setup
+make_tux_comparison()
 make_report_figures()
 ```
 
-The [plotting function](../analysis/make_report_figures.m) writes `peace.png`, `tux.png` and `motor.png` to `results/figures/`. The documentation keeps separate copies in `docs/figures/` so running the script leaves the published plots unchanged.
+The [README figure](../analysis/make_tux_comparison.m) uses the measured AMPC path from 2.000 to 31.980 s and full-record RMS values from Tables 5, 7, 8 and 10. It writes `tux-comparison.png`. The [other plots](../analysis/make_report_figures.m) are `peace.png`, `tux.png` and `motor.png`. Both functions write to `results/figures/`. The documentation keeps separate copies in `docs/figures/` so running the scripts leaves the published plots unchanged.
 
 [Engineering guide](engineering.md) · [Data and implementation](provenance.md) · [Project overview](../README.md)

@@ -3,3 +3,5 @@
 *.md text eol=lf
 *.csv text eol=lf
 *.mat binary
+*.slx binary
+*.mdl binary

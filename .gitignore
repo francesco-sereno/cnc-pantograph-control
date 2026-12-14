@@ -59,6 +59,10 @@ java.log.*
 *.svg
 *.slx
 *.mdl
+!/simulink/joint_state_feedback_lab.slx
+!/simulink/adaptive_mpc_lab.mdl
+!/simulink/linear_mpc_lab.slx
+!/simulink/linear_mpc_desktop.slx
 *.sldd
 .DS_Store
 Thumbs.db

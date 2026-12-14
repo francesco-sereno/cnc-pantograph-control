@@ -2,9 +2,9 @@
 
 How accurately can a two-axis robot follow a drawing at a prescribed speed? We compared four feedback controllers on a five-bar pantograph driven by two Quanser SRV02 motors. On the Tux drawing, adaptive model predictive control (MPC) recorded **0.243 mm RMS tracking error** over the full trial.
 
-![Peace drawing with the measured LQR path over the reference and the Cartesian error histories of LQR, LQI and adaptive MPC](docs/figures/peace.png)
+![Tux traced by the pantograph under adaptive MPC and a comparison of Cartesian RMS error for LQR, LQI, MPC and AMPC](docs/figures/tux-comparison.png)
 
-The two paths nearly overlap at drawing scale. The error trace reveals how far the tool was from its target **at each instant**, including when it followed the right curve with a delay.
+The left panel traces the measured tool position during the drawing. The bars compare the full recordings, including the initial approach and final hold. Lower values indicate closer tracking.
 
 ## Replay the experiments
 
@@ -33,6 +33,12 @@ The two MPC trials followed the same sampled reference through the end of the sh
 
 ## From drawing to motor voltage
 
+<p align="center">
+  <img src="docs/figures/cnc.png" width="650" alt="Quanser CNC pantograph with two rotary drives connected by a five-bar linkage">
+</p>
+
+The two drives rotate the outer links. The inner links meet at the tool point marked **2** in the photograph.
+
 The planner converts a geometric path or G-code into timed joint references. Encoders measure both motor angles. Feedback combines those measurements with estimated motion to command the drives every control cycle. Forward kinematics reconstructs the tool position for evaluation.
 
 Read the [engineering guide](docs/engineering.md) for the architecture, identification and controller design. The [implementation notes](docs/provenance.md) cover data channels, optional toolboxes and simulation checks.
@@ -47,10 +53,11 @@ Read the [engineering guide](docs/engineering.md) for the architecture, identifi
 | `planning/` | Geometric paths, G-code processing, timing and inverse kinematics |
 | `simulation/linear_mpc/` | Modular MATLAB simulation and Simulink reference preparation |
 | `adaptive_mpc/` | Local plant generation and adaptive MPC initialization |
+| [simulink/](simulink/README.md) | Joint feedback, linear MPC and adaptive MPC laboratory diagrams plus a separate desktop MPC simulation |
 
 
 ## Scope and credits
 
-The seven recordings support offline analysis. The exact deployed parameters and real-time execution have not been independently verified. Hardware models, QUARC software and external artwork are excluded.
+The seven recordings support offline analysis. The [model guide](simulink/README.md) distinguishes the desktop simulation from the three QUARC laboratory diagrams. It also explains why the LQR and LQI trials share a joint feedback entry. The final deployed diagrams and real-time performance remain unverified. QUARC software and the original G-code are excluded.
 
 This was a four-student MSc team project in Automation and Control Engineering at **Politecnico di Milano**, developed for the Automation and Control Laboratory in 2025–26. We thank the laboratory teaching staff for their support.

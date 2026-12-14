@@ -13,7 +13,7 @@ The Table 6 replay uses the Peace recording saved on June 13 that matches the re
 Start with `setup` in a fresh MATLAB session. Historical scripts can clear variables, close figures or populate the base workspace. Run each design separately. The following commands have distinct purposes.
 
 - `motorIndex = 0; Model_identification` selects the motor 0 sweep. Set the index to 1 for the other motor. `Time_validation` uses the recorded motor 0 square wave. Theoretical_model uses its own identified_inertia helper. The AMPC generator retains its distinct inertia formula.
-- `LQG_CONFIG` computes the single-motor regulator with reference scaling. `LQI_CONFIG` retains the trajectory design's original linear indexing of a two-row gain matrix. The archive confirms the first two exported gains. The final integral wiring could not be established.
+- `LQG_CONFIG` computes the single-motor regulator with reference scaling. `LQI_CONFIG` retains the trajectory design's original linear indexing of a two-row gain matrix. [Joint feedback verification](../simulink/README.md#joint-feedback) explains how the gain values relate to measured voltages.
 - `cfg = pantograph_default_config(); ref = slx_prepare_reference_tables(cfg);` builds the letter R example offline. The MATLAB simulation entry point is `run_pantograph_modular`. The two TRAJ_TRACKING initializers populate the workspace and do not load a model.
 - To use a local drawing, set `gcodeFile` to an absolute path for `plan_gcode_20s`, `plan_gcode_35s` or `TRAJ_TRACKING_MPC_CONFIG_GCODE_EXACT`. The 20 s default is preserved. To reconstruct the predictive trials from the original Tux input, use the code below. It explicitly selects the inferred duration. The replay does not depend on this input.
 - `generate_lpv_models` creates the 9 × 9 scheduled bank at 2 ms. The two manipulated input columns retain the saved 0.8 scale relative to the disturbance channels. The report describes equal channels. The deployed scale remains unknown. `init_adaptive_mpc` uses a separate two-input bus template and a nominal four-input controller with a 400/s disturbance model. Validate the bus contract before connecting an external model.
@@ -28,7 +28,7 @@ cfg.path.gcode.T_draw = 30;
 [q, valid] = process_trajectory_to_joint_space(E, cfg.qHome(:));
 ```
 
-The design code uses Control System Toolbox, Optimization Toolbox for quadprog, Symbolic Math Toolbox for derivations, and Simulink and Model Predictive Control Toolbox for adaptive initialization. Some diagnostics also use Signal Processing Toolbox and Statistics and Machine Learning Toolbox. Symbolic exports and generated MAT arrays go to `results/generated`, outside the MATLAB search path. The hardware models depend on Quanser QUARC and remain private pending redistribution review.
+The design code uses Control System Toolbox, Optimization Toolbox for quadprog, Symbolic Math Toolbox for derivations, and Simulink and Model Predictive Control Toolbox for adaptive initialization. Some diagnostics also use Signal Processing Toolbox and Statistics and Machine Learning Toolbox. Symbolic exports and generated MAT arrays go to `results/generated`, outside the MATLAB search path. The laboratory diagrams depend on Quanser QUARC. Only the desktop diagram is intended for offline simulation.
 
 ## Verification scope
 
